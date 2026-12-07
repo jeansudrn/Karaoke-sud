@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karaokê Jovens & JAS</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🎤 Karaokê <span>Jovens & JAS</span></div>
+        <div class="controles-topo">
+            <button id="btn-modo-palco" class="ativo">📺 Modo Telão</button>
+            <button id="btn-modo-celular">📱 Escolher Música (Fila)</button>
+            <button id="btn-nova-musica">➕ Adicionar Música</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- TELA 1: MODO TELÃO (PLAYER + FILA AO VIVO) -->
+        <section id="tela-palco" class="grid-palco">
+            <div class="player-container">
+                <div class="info-atual">
+                    <span id="badge-categoria" class="badge">Aguardando...</span>
+                    <h1 id="titulo-atual">Selecione uma música na fila</h1>
+                    <p id="cantor-atual">Cantor(a): ---</p>
+                </div>
+
+                <!-- Visor das Letras Sincronizadas -->
+                <div id="visor-letras" class="visor-letras">
+                    <p class="linha-letra ativa">A letra aparecerá aqui sincronizada com o áudio!</p>
+                </div>
+
+                <!-- Controles de Áudio -->
+                <div class="controles-audio">
+                    <audio id="audio-player" controls></audio>
+                    <button id="btn-proxima" class="btn-primario">⏭️ Próxima da Fila</button>
+                </div>
+            </div>
+
+            <!-- Fila de Cantores -->
+            <aside class="fila-container">
+                <h2>🎶 Fila de Cantores (<span id="contador-fila">0</span>)</h2>
+                <ul id="lista-fila" class="lista-fila">
+                    <!-- Preenchido via JavaScript -->
+                </ul>
+            </aside>
+        </section>
+
+        <!-- TELA 2: CATÁLOGO PARA ENTRAR NA FILA -->
+        <section id="tela-catalogo" class="oculto">
+            <div class="filtros">
+                <input type="text" id="busca-musica" placeholder="🔍 Buscar por título ou artista...">
+                <select id="filtro-categoria">
+                    <option value="todas">Todas as Categorias</option>
+                    <option value="FSY / Jovens">FSY / Jovens</option>
+                    <option value="Hinos">Hinos</option>
+                    <option value="Disney / Trilhas">Disney / Trilhas</option>
+                    <option value="Nacional">Nacional</option>
+                    <option value="Internacional">Internacional</option>
+                </select>
+            </div>
+
+            <div id="grid-musicas" class="grid-musicas">
+                <!-- Cards das músicas gerados via JS -->
+            </div>
+        </section>
+
+        <!-- TELA 3: ADICIONAR NOVA MÚSICA AO BANCO ONLINE -->
+        <section id="tela-cadastro" class="oculto form-container">
+            <h2>➕ Cadastrar Nova Música no Banco</h2>
+            <form id="form-nova-musica">
+                <label>Título da Música:</label>
+                <input type="text" id="cad-titulo" required placeholder="Ex: Discípulo de Cristo">
+
+                <label>Artista / Álbum:</label>
+                <input type="text" id="cad-artista" required placeholder="Ex: Strive to Be">
+
+                <label>Categoria:</label>
+                <select id="cad-categoria">
+                    <option value="FSY / Jovens">FSY / Jovens</option>
+                    <option value="Hinos">Hinos</option>
+                    <option value="Disney / Trilhas">Disney / Trilhas</option>
+                    <option value="Nacional">Nacional</option>
+                    <option value="Internacional">Internacional</option>
+                </select>
+
+                <label>Link do Arquivo MP3 (Instrumental):</label>
+                <input type="url" id="cad-audio" required placeholder="https://.../musica-instrumental.mp3">
+
+                <label>Letra Sincronizada (Formato .LRC):</label>
+                <textarea id="cad-lrc" rows="8" required placeholder="[00:10.00] Primeira linha da música&#10;[00:15.50] Segunda linha da música"></textarea>
+
+                <button type="submit" class="btn-primario">💾 Salvar no Banco Online</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- MODAL PARA DIGITAR O NOME DO CANTOR -->
+    <div id="modal-cantor" class="modal oculto">
+        <div class="modal-conteudo">
+            <h3>Quem vai cantar?</h3>
+            <p id="modal-musica-nome"></p>
+            <input type="text" id="input-nome-cantor" placeholder="Seu nome, dupla ou classe (ex: Rapazes)">
+            <div class="modal-botoes">
+                <button id="btn-cancelar-modal" class="btn-secundario">Cancelar</button>
+                <button id="btn-confirmar-fila" class="btn-primario">Entrar na Fila 🎤</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biblioteca Oficial do Supabase + Scripts do App -->
+    <script src="https://jsdelivr.net"></script>
+    <script src="database.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

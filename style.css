@@ -1,0 +1,299 @@
+:root {
+    --bg-escuro: #0f172a;
+    --bg-card: #1e293b;
+    --primaria: #38bdf8;
+    --destaque: #facc15;
+    --texto: #f8fafc;
+    --texto-suave: #94a3b8;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-escuro);
+    color: var(--texto);
+    min-height: 100vh;
+}
+
+header {
+    background-color: var(--bg-card);
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    border-bottom: 1px solid #334155;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--primaria);
+}
+
+.controles-topo {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.controles-topo button {
+    background: transparent;
+    color: var(--texto);
+    border: 1px solid #475569;
+    padding: 0.6rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.controles-topo button.ativo,
+.controles-topo button:hover {
+    background-color: var(--primaria);
+    color: #0f172a;
+    border-color: var(--primaria);
+}
+
+main {
+    padding: 1.5rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.oculto {
+    display: none !important;
+}
+
+/* MODO PALCO */
+.grid-palco {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+    .grid-palco {
+        grid-template-columns: 1fr;
+    }
+}
+
+.player-container, .fila-container {
+    background-color: var(--bg-card);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #334155;
+}
+
+.badge {
+    background-color: #0284c7;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+}
+
+.info-atual h1 {
+    margin-top: 0.5rem;
+    font-size: 2rem;
+}
+
+.info-atual p {
+    color: var(--destaque);
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-top: 0.25rem;
+}
+
+/* VISOR DE LETRAS */
+.visor-letras {
+    background-color: #020617;
+    height: 360px;
+    margin: 1.5rem 0;
+    border-radius: 10px;
+    padding: 2rem;
+    overflow-y: auto;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    scroll-behavior: smooth;
+}
+
+.linha-letra {
+    font-size: 1.4rem;
+    color: var(--texto-suave);
+    transition: all 0.3s ease;
+}
+
+.linha-letra.ativa {
+    font-size: 2.1rem;
+    font-weight: bold;
+    color: var(--destaque);
+    transform: scale(1.05);
+}
+
+.controles-audio {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+audio {
+    flex: 1;
+    min-width: 250px;
+}
+
+/* FILA */
+.lista-fila {
+    list-style: none;
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.item-fila {
+    background-color: #0f172a;
+    padding: 0.85rem;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-left: 4px solid var(--primaria);
+}
+
+.item-fila button {
+    background: #ef4444;
+    border: none;
+    color: white;
+    padding: 0.3rem 0.6rem;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CATÁLOGO */
+.filtros {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.filtros input, .filtros select {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background-color: var(--bg-card);
+    color: var(--texto);
+    font-size: 1rem;
+    flex: 1;
+}
+
+.grid-musicas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+}
+
+.card-musica {
+    background-color: var(--bg-card);
+    padding: 1.25rem;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.btn-primario {
+    background-color: var(--primaria);
+    color: #0f172a;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.btn-secundario {
+    background-color: #475569;
+    color: white;
+    border: none;
+    padding: 0.75rem 1.2rem;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* FORMULÁRIO E MODAL */
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    margin-top: 1rem;
+}
+
+form input, form select, form textarea {
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background-color: #0f172a;
+    color: white;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem;
+    z-index: 100;
+}
+
+.modal-conteudo {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.modal-conteudo input {
+    padding: 0.8rem;
+    border-radius: 8px;
+    border: 1px solid #475569;
+    background: #0f172a;
+    color: white;
+}
+
+.modal-botoes {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
